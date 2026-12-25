@@ -1,0 +1,29 @@
+{
+  "name": "callspot",
+  "version": "1.0.0",
+  "description": "Measures Wi-Fi stability per room for video calls",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "check": "node --check server.js && node --check shared.js && node --check public/cosmos.js && node --check public/laptop.js && node --check public/phone.js",
+    "test": "node --experimental-vm-modules node_modules/jest/bin/jest.js",
+    "test:integration": "node tests/integration.mjs"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "socket.io": "^4.7.5",
+    "socket.io-client": "^4.7.5"
+  },
+  "devDependencies": {
+    "jest": "^29.7.0"
+  },
+  "type": "module",
+  "jest": {
+    "roots": [
+      "<rootDir>/tests"
+    ],
+    "testMatch": [
+      "**/*.test.js"
+    ]
+  }
+}

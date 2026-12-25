@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="CallSpot measures Wi-Fi stability in each room and recommends the most reliable place for a video call.">
+<meta name="theme-color" content="#0f172a">
+<title>CallSpot — Find your most stable room</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to room tests</a>
+<div class="orb one" aria-hidden="true"></div><div class="orb two" aria-hidden="true"></div>
+<main class="wrap" id="main">
+  <header>
+    <div class="brand">
+      <div class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round"><path d="M5 12.5a10 10 0 0 1 14 0M8.5 16a5.5 5.5 0 0 1 7 0"/><circle cx="12" cy="19" r="1.4" fill="currentColor" stroke="none"/></svg></div>
+      <div><h1>CallSpot</h1><p class="subtitle">Find the room with the most stable connection for your video call—not just the fastest average.</p></div>
+    </div>
+    <div class="actions">
+      <button class="btn blue" id="themeBtn" type="button">Light mode</button>
+      <button class="btn" id="exportBtn" type="button">Export CSV</button>
+      <button class="btn" id="copyPhoneBtn" type="button">Copy phone link</button>
+      <button class="btn" id="printBtn" type="button">Print / PDF</button>
+      <button class="btn" id="clearAllBtn" type="button">Clear results</button>
+    </div>
+  </header>
+
+  <section class="glass hero" aria-live="polite">
+    <div>
+      <div class="eyebrow">Recommended room</div>
+      <div class="rec-room" id="recRoom">Run a room test</div>
+      <p class="why" id="recWhy">Open the phone link (or enter the session code) on your phone on the Wi-Fi you want to test, choose the room you are standing in, then start its 30-second test here or on the phone.</p>
+      <p class="muted">Session code: <code id="sessionCode">—</code> · Phone page: <code id="phoneUrl">/phone.html</code></p>
+    </div>
+    <div class="score-orb" aria-label="Best room score"><div><strong id="bestScore">—</strong><span>stability score</span></div></div>
+  </section>
+
+  <section class="rooms" id="rooms" aria-label="Room tests" aria-busy="true"><article class="glass skeleton-card" aria-hidden="true"><div class="skeleton title"></div><div class="skeleton line"></div><div class="skeleton line"></div><div class="skeleton block"></div></article><article class="glass skeleton-card" aria-hidden="true"><div class="skeleton title"></div><div class="skeleton line"></div><div class="skeleton line"></div><div class="skeleton block"></div></article><article class="glass skeleton-card" aria-hidden="true"><div class="skeleton title"></div><div class="skeleton line"></div><div class="skeleton line"></div><div class="skeleton block"></div></article></section>
+  <noscript><p class="muted">CallSpot needs JavaScript enabled to run room tests.</p></noscript>
+
+  <section class="glass panel">
+    <h2>Live response-time chart</h2>
+    <p class="muted">Each line shows usual response time during the latest test. Spikes and timeouts matter more than a slightly faster average.</p>
+    <canvas id="chart" width="1100" height="300" role="img" aria-label="Live response time chart for Bedroom, Living room, and Kitchen"></canvas>
+  </section>
+
+  <section class="glass panel">
+    <h2>Saved test history</h2>
+    <p class="muted">Completed tests are saved in this browser. Press <code>1</code>, <code>2</code>, or <code>3</code> to start Bedroom, Living room, or Kitchen.</p>
+    <div class="history" id="history"><p class="muted">No completed tests saved yet.</p></div>
+  </section>
+
+  <p class="muted">CallSpot measures how reliably your phone reaches this CallSpot server. It cannot guarantee that an interview or meeting call will never freeze. <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a></p>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script defer src="/socket.io/socket.io.js"></script>
+<script defer src="/cosmos.js"></script>
+<script defer src="/laptop.js"></script>
+</body>
+</html>

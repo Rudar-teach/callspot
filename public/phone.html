@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Run a 30-second CallSpot Wi-Fi stability test from your phone.">
+<meta name="theme-color" content="#0f172a">
+<title>CallSpot — Phone test</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to phone test</a>
+<div class="orb one" aria-hidden="true"></div><div class="orb two" aria-hidden="true"></div>
+<main class="wrap phone-wrap" id="main">
+  <header>
+    <div class="brand">
+      <div class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round"><path d="M5 12.5a10 10 0 0 1 14 0M8.5 16a5.5 5.5 0 0 1 7 0"/><circle cx="12" cy="19" r="1.4" fill="currentColor" stroke="none"/></svg></div>
+      <div><h1>CallSpot</h1><p class="subtitle">Stand in the room, keep this page open, and run a 30-second stability test.</p></div>
+    </div>
+  </header>
+
+  <section class="glass phone-card" id="phoneCard">
+    <span class="tag" id="roomTag">Connecting…</span>
+    <p><span class="pulse" aria-hidden="true"></span><strong id="statusText" aria-live="polite">Connecting to laptop…</strong></p>
+    <div class="big" id="bigNumber">— ms</div>
+    <p class="muted" id="smallText">Usual response time</p>
+    <div class="progress" role="progressbar" aria-label="Test progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressBar"><div class="progress-fill" id="progressFill"></div></div>
+
+    <label for="sessionInput">Session code (from laptop)</label>
+    <div class="session-row">
+      <input id="sessionInput" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="32" placeholder="e.g. K7M9P2X4">
+      <button class="btn" id="connectSessionBtn" type="button">Pair</button>
+    </div>
+
+    <label for="roomSelect">Which room are you in?</label>
+    <select id="roomSelect">
+      <option value="Bedroom" selected>Bedroom</option>
+      <option value="Living room">Living room</option>
+      <option value="Kitchen">Kitchen</option>
+    </select>
+
+    <button class="btn primary full" id="startBtn" type="button" disabled>Connecting…</button>
+    <button class="btn danger full hidden" id="abortBtn" type="button">Stop test</button>
+
+    <div class="metrics" id="resultPanel">
+      <div class="metric"><span>Slowest response</span><strong id="resSlowest">— ms</strong></div>
+      <div class="metric"><span>Requests timed out</span><strong id="resTimeouts">—</strong></div>
+      <div class="metric"><span>Jitter</span><strong id="resJitter">— ms</strong></div>
+      <div class="metric"><span>Score / confidence</span><strong id="resScore">—</strong></div>
+    </div>
+    <p class="muted" id="wakeText">The screen will try to stay awake during the test.</p>
+    <p class="muted" id="deviceText">Checking browser connection info…</p>
+  </section>
+
+  <p class="muted">If the test stops halfway, CallSpot shows “Test incomplete” instead of inventing a misleading score.</p>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script defer src="/socket.io/socket.io.js"></script>
+<script defer src="/cosmos.js"></script>
+<script defer src="/phone.js"></script>
+</body>
+</html>
